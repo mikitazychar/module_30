@@ -7,11 +7,10 @@ from pydantic import BaseModel, Field
 class RecipeBase(BaseModel):
     title: str = Field(..., example="Борщ")  # type: ignore
     cook_time: int = Field(..., example=90)  # type: ignore
-    ingredients: List[str] = Field(...,
-                                   example=["Свёкла", "Капуста",
-                                            "Мясо"])  # type: ignore
-    description: str = Field(...,
-                             example="Пошаговый рецепт борща.")  # type: ignore
+    ingredients: List[str] = Field(
+        ..., example=["Свёкла", "Капуста", "Мясо"]
+    )  # type: ignore
+    description: str = Field(..., example="Пошаговый рецепт борща.")  # type: ignore
 
 
 class RecipeCreate(RecipeBase):
