@@ -3,6 +3,7 @@ from typing import List
 from pydantic import BaseModel, Field
 
 
+# тут прописаны igonre для mypy
 class RecipeBase(BaseModel):
     title: str = Field(..., example="Борщ")  # type: ignore
     cook_time: int = Field(..., example=90)  # type: ignore
